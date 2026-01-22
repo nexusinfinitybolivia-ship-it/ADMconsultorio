@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS INFINITY CORPORATION - Asistente Virtual</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #16213e;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 3px;
+        }
+
+        .logo-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(102, 126, 234, 0.1);
+            border-bottom: 2px solid #667eea;
+        }
+
+        .logo-section h1 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-section .subtitle {
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-section {
+            padding: 10px 0;
+        }
+
+        .menu-category {
+            color: #667eea;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 20px 20px 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            color: #b8b8d1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #fff;
+            border-left-color: #667eea;
+            padding-left: 25px;
+        }
+
+        .menu-item.active {
+            background: rgba(102, 126, 234, 0.2);
+            color: #fff;
+            border-left-color: #667eea;
+            font-weight: 600;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .menu-item .badge {
+            margin-left: auto;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 25px;
+            width: 400px;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            margin-left: 10px;
+            font-size: 14px;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-icon {
+            position: relative;
+            font-size: 20px;
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        .notification-icon .badge-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            background: #ff4757;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-details h4 {
+            font-size: 14px;
+            color: #1a1a2e;
+        }
+
+        .user-details p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            font-size: 32px;
+        }
+
+        /* Module Grid */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .module-title h3 {
+            color: #1a1a2e;
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .module-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .module-features {
+            list-style: none;
+        }
+
+        .module-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .module-features li:last-child {
+            border-bottom: none;
+        }
+
+        .module-features li i {
+            color: #667eea;
+            font-size: 16px;
+            width: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.1s; }
+        .module-card:nth-child(2) { animation-delay: 0.2s; }
+        .module-card:nth-child(3) { animation-delay: 0.3s; }
+        .module-card:nth-child(4) { animation-delay: 0.4s; }
+        .module-card:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-left: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 15px;
+            }
+            .menu-item span {
+                display: none;
+            }
+            .logo-section h1,
+            .logo-section .subtitle,
+            .menu-category {
+                display: none;
+            }
+            .search-box {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fas fa-infinity"></i>
+            </div>
+            <h1>NEXUS INFINITY</h1>
+            <div class="subtitle">CORPORATION</div>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-category">PRINCIPAL</div>
+            <div class="menu-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Agenda y Citas</span>
+                <span class="badge">12</span>
+            </div>
+
+            <div class="menu-category">GESTIÓN CLÍNICA</div>
+            <div class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Pacientes</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-tooth"></i>
+                <span>Odontograma</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-x-ray"></i>
+                <span>Diagnóstico IA</span>
+                <span class="badge">AI</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Planes Tratamiento</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-video"></i>
+                <span>Teleconsulta</span>
+            </div>
+
+            <div class="menu-category">ADMINISTRACIÓN</div>
+            <div class="menu-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Facturación</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-box"></i>
+                <span>Inventario</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-flask"></i>
+                <span>Laboratorio</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-users-cog"></i>
+                <span>Recursos Humanos</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-calculator"></i>
+                <span>Contabilidad</span>
+            </div>
+
+            <div class="menu-category">MARKETING & IA</div>
+            <div class="menu-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>Marketing</span>
+            </div>
+            <div class="menu-item active">
+                <i class="fas fa-robot"></i>
+                <span>Asistente Virtual</span>
+                <span class="badge">AI</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Business Intelligence</span>
+            </div>
+
+            <div class="menu-category">SISTEMA</div>
+            <div class="menu-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Seguridad</span>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="search-box">
+                <i class="fas fa-search" style="color: #888;"></i>
+                <input type="text" placeholder="Buscar pacientes, tratamientos, reportes...">
+            </div>
+            <div class="user-section">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">DR</div>
+                    <div class="user-details">
+                        <h4>Dr. Roberto Martínez</h4>
+                        <p>Administrador</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modules Section -->
+        <h2 class="section-title">
+            <i class="fas fa-robot"></i>
+            Módulo: Asistente Virtual
+        </h2>
+        
+        <div class="module-grid">
+            <!-- Módulo 1: Chatbot para Pacientes -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="module-title">
+                        <h3>Chatbot para Pacientes</h3>
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+                </div>
+                <p class="module-description">
+                    Asistente conversacional inteligente disponible 24/7 para atender reservas y consultas de pacientes.
+                </p>
+                <ul class="module-features">
+                    <li><i class="fas fa-check-circle"></i> Disponibilidad 24/7 sin intervención humana</li>
+                    <li><i class="fas fa-check-circle"></i> Reserva de citas mediante conversación natural</li>
+                    <li><i class="fas fa-check-circle"></i> Respuestas a preguntas frecuentes</li>
+                    <li><i class="fas fa-check-circle"></i> Consulta de horarios disponibles en tiempo real</li>
+                    <li><i class="fas fa-check-circle"></i> Información sobre tratamientos y servicios</li>
+                    <li><i class="fas fa-check-circle"></i> Transferencia a humano cuando es necesario</li>
+                    <li><i class="fas fa-check-circle"></i> Soporte multiidioma (español, inglés, portugués)</li>
+                    <li><i class="fas fa-check-circle"></i> Integración con WhatsApp, Facebook Messenger y web</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 2: Asistente de Voz para Dictado -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="module-title">
+                        <h3>Asistente de Voz para Dictado</h3>
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+                </div>
+                <p class="module-description">
+                    Sistema de reconocimiento de voz avanzado que transcribe notas clínicas mediante dictado natural.
+                </p>
+                <ul class="module-features">
+                    <li><i class="fas fa-check-circle"></i> Reconocimiento de voz en tiempo real</li>
+                    <li><i class="fas fa-check-circle"></i> Transcripción automática a texto estructurado</li>
+                    <li><i class="fas fa-check-circle"></i> Reconocimiento de terminología médica dental</li>
+                    <li><i class="fas fa-check-circle"></i> Comandos de voz para navegación (guardar, editar, cancelar)</li>
+                    <li><i class="fas fa-check-circle"></i> Corrección automática de errores comunes</li>
+                    <li><i class="fas fa-check-circle"></i> Formato automático de notas clínicas</li>
+                    <li><i class="fas fa-check-circle"></i> Compatible con acentos y dialectos regionales</li>
+                    <li><i class="fas fa-check-circle"></i> Ahorra hasta 70% del tiempo de documentación</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 3: Generación Automática de Informes -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="module-title">
+                        <h3>Generación Automática de Informes Médicos</h3>
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+                </div>
+                <p class="module-description">
+                    IA que crea informes médicos profesionales basados en datos de consultas y tratamientos realizados.
+                </p>
+                <ul class="module-features">
+                    <li><i class="fas fa-check-circle"></i> Generación automática de informes post-consulta</li>
+                    <li><i class="fas fa-check-circle"></i> Plantillas personalizables por tipo de tratamiento</li>
+                    <li><i class="fas fa-check-circle"></i> Extracción automática de datos del expediente</li>
+                    <li><i class="fas fa-check-circle"></i> Formato profesional y estandarizado</li>
+                    <li><i class="fas fa-check-circle"></i> Inclusión automática de diagnósticos y tratamientos</li>
+                    <li><i class="fas fa-check-circle"></i> Generación de reportes de evolución del paciente</li>
+                    <li><i class="fas fa-check-circle"></i> Exportación a PDF con firma digital</li>
+                    <li><i class="fas fa-check-circle"></i> Cumplimiento de normativas médicas vigentes</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 4: Resumen de Historias Clínicas -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <div class="module-title">
+                        <h3>Resumen de Historias Clínicas Extensas</h3>
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+                </div>
+                <p class="module-description">
+                    Algoritmo de IA que analiza y condensa historiales clínicos extensos en resúmenes ejecutivos concisos.
+                </p>
+                <ul class="module-features">
+                    <li><i class="fas fa-check-circle"></i> Análisis completo de historiales de años</li>
+                    <li><i class="fas fa-check-circle"></i> Extracción de información crítica y relevante</li>
+                    <li><i class="fas fa-check-circle"></i> Resumen cronológico de tratamientos realizados</li>
+                    <li><i class="fas fa-check-circle"></i> Identificación de alergias y condiciones médicas</li>
+                    <li><i class="fas fa-check-circle"></i> Destacado de medicamentos actuales y pasados</li>
+                    <li><i class="fas fa-check-circle"></i> Visualización de línea de tiempo de eventos</li>
+                    <li><i class="fas fa-check-circle"></i> Generación en segundos vs horas de lectura manual</li>
+                    <li><i class="fas fa-check-circle"></i> Actualización automática con nuevos datos</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 5: Traducción de Términos Técnicos -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="module-title">
+                        <h3>Traducción de Términos Técnicos</h3>
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+                </div>
+                <p class="module-description">
+                    Sistema inteligente que traduce jerga médica compleja a lenguaje comprensible para pacientes.
+                </p>
+                <ul class="module-features">
+                    <li><i class="fas fa-check-circle"></i> Traducción automática de términos médicos a lenguaje simple</li>
+                    <li><i class="fas fa-check-circle"></i> Base de datos de +10,000 términos odontológicos</li>
+                    <li><i class="fas fa-check-circle"></i> Explicaciones contextuales con ejemplos visuales</li>
+                    <li><i class="fas fa-check-circle"></i> Nivel de complejidad ajustable según paciente</li>
+                    <li><i class="fas fa-check-circle"></i> Generación de glosarios personalizados</li>
+                    <li><i class="fas fa-check-circle"></i> Traducción de diagnósticos y planes de tratamiento</li>
+                    <li><i class="fas fa-check-circle"></i> Ilustraciones y diagramas explicativos</li>
+                    <li><i class="fas fa-check-circle"></i> Mejora significativa en comprensión del paciente</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menu interactivity
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Module cards click
+        document.querySelectorAll('.module-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const moduleName = this.querySelector('h3').textContent;
+                alert(`Módulo: ${moduleName}\n\nEste módulo está disponible en la plataforma NEXUS INFINITY.`);
+            });
+        });
+
+        // Notification click
+        document.querySelector('.notification-icon').addEventListener('click', function() {
+            alert('Tienes 3 nuevas notificaciones:\n\n1. Cita confirmada - Paciente Juan Pérez\n2. Inventario bajo - Anestesia local\n3. Nueva reseña 5⭐ - María González');
+        });
+
+        // Search functionality
+        document.querySelector('.search-box input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                alert(`Buscando: ${this.value}`);
+            }
+        });
+    </script>
+</body>
+</html>
